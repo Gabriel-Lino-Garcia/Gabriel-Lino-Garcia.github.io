@@ -39,7 +39,7 @@ window.I18N = {
     "nav.menu": "Abrir menu",
 
     "hero.eyebrow": "Doutorando · UNESP · Recogna Lab",
-    "hero.lede": 'Desenvolvo <span class="hl">grandes modelos de linguagem abertos para o português brasileiro</span> e ensino medicina a eles.',
+    "hero.lede": 'Atuo no desenvolvimento e na adaptação de <span class="hl">modelos de linguagem abertos para o português brasileiro</span> e ao domínio médico.',
     "hero.bio1": 'Sou doutorando em Ciência da Computação na <b>Universidade Estadual Paulista (UNESP)</b>, no ' +
       '<a href="https://recogna.tech/" target="_blank" rel="noopener"><b>Recogna Lab</b></a>, liderado pelo Prof. Dr. João Paulo Papa. ' +
       'Também sou membro do <a href="https://www.aim-health.ufscar.br/" target="_blank" rel="noopener"><b>AIM-Health</b></a> ' +
