@@ -416,7 +416,7 @@ img { max-width: 100%; display: block; }
   .year-label { position: static; font-size: 1.8rem; padding-top: 1.5rem; }
 }
 @media (max-width: 600px) {
-  .wrap { padding: 0 18px; }
+  .wrap { padding-left: 18px; padding-right: 18px; }
   .section { padding-top: 80px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .cards-4 { grid-template-columns: 1fr; }
