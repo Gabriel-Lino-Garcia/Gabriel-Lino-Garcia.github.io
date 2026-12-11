@@ -55,7 +55,7 @@
     "nav.abstract": "Resumo", "nav.method": "Método", "nav.results": "Resultados", "nav.models": "Modelos",
     "nav.usage": "Como usar", "nav.cite": "Citar", "nav.menu": "Abrir menu", "footer.top": "Voltar ao topo",
     "hero.eyebrow": "Preprint no arXiv · janeiro de 2024 · cs.CL",
-    "hero.def": "· o macho da cabra",
+    "hero.def": "· modelo open e português",
     "btn.paper": "Artigo", "btn.models": "Modelos",
     "stat.instr": "instruções em português",
     "stat.acc.n": "93,2%", "stat.acc": "maior acurácia · sentimento binário",
