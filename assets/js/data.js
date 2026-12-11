@@ -4,7 +4,7 @@
 // =====================================================================
 
 // Name variants highlighted in author lists
-window.ME = ["G. L. Garcia", "G. Garcia"];
+window.ME = ["G. L. Garcia"];
 
 // ---------------------------------------------------------------------
 //  NEWS: newest first
@@ -86,14 +86,6 @@ window.PUBS = [
     title: "Prompt Engineering for Small Language Models: Evaluating ICL for Portuguese Sentiment Analysis",
     authors: ["A. F. Schuck", "G. L. Garcia", "J. R. R. Manesco", "P. H. Paiola", "L. A. Passos", "J. P. Papa"],
     venue: "Proceedings of the 17th Brazilian Symposium in Information and Human Language Technology (STIL)" },
-  { year: 2026, abbr: "arXiv", type: "preprint", cites: 2,
-    title: "Protection Is (Nearly) All You Need: Structural Protection Dominates Scoring in Globally Capped KV Eviction",
-    authors: ["G. Garcia"], venue: "arXiv preprint arXiv:2605.18053",
-    links: { arXiv: "https://arxiv.org/abs/2605.18053" } },
-  { year: 2026, abbr: "arXiv", type: "preprint", cites: 1,
-    title: "No Free Swap: Protocol-Dependent Layer Redundancy in Transformers",
-    authors: ["G. Garcia"], venue: "arXiv preprint arXiv:2605.16234",
-    links: { arXiv: "https://arxiv.org/abs/2605.16234" } },
   { year: 2026, abbr: "Chapter", type: "chapter",
     title: "Capítulo 5: Sumarização Automática",
     authors: ["J. W. da Cruz Souza", "P. C. F. Cardoso", "C. A. Paixão", "P. H. Paiola", "G. L. Garcia", "et al."],
