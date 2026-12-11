@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Lino Garcia · LLMs for Brazilian Portuguese</title>
+  <meta name="author" content="Gabriel Lino Garcia">
+  <meta name="description" content="Gabriel Lino Garcia, PhD student at UNESP (RECOGNA Lab), working on open large language models for Brazilian Portuguese and medical NLP. Creator of the Bode LLM family.">
+  <meta name="keywords" content="Gabriel Lino Garcia, large language models, LLM, Brazilian Portuguese, NLP, Bode, medical AI, UNESP, RECOGNA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gabriel Lino Garcia">
+  <meta property="og:description" content="Open large language models for Brazilian Portuguese and medical NLP.">
+  <meta property="og:image" content="https://gabriel-lino-garcia.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://gabriel-lino-garcia.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#07090d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090d'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f4b860'>g</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel Lino Garcia",
+    "jobTitle": "PhD Student in Computer Science",
+    "affiliation": { "@type": "Organization", "name": "São Paulo State University (UNESP)" },
+    "url": "https://gabriel-lino-garcia.github.io/",
+    "image": "https://gabriel-lino-garcia.github.io/assets/img/profile.jpg",
+    "sameAs": [
+      "https://scholar.google.com.br/citations?user=51Du30IAAAAJ",
+      "http://lattes.cnpq.br/1435933377049978",
+      "https://github.com/Gabriel-Lino-Garcia"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ============================ NAV ============================ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand"><span class="brand-mark">g</span><span class="brand-name">Gabriel Lino Garcia</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+      </nav>
+      <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================ HERO / ABOUT ============================ -->
+    <section class="hero wrap" id="about">
+      <div class="hero-text reveal">
+        <p class="eyebrow"><span class="dot"></span> PhD Student · UNESP · RECOGNA Lab</p>
+        <h1 class="name">Gabriel <em>Lino</em> Garcia</h1>
+        <p class="lede">I build open <span class="hl">large language models for Brazilian Portuguese</span> and teach them medicine.</p>
+
+        <div class="bio">
+          <p>I'm a PhD student in Computer Science at <b>São Paulo State University (UNESP)</b>, working at the
+            <b>RECOGNA Lab</b> led by Prof. João Paulo Papa. My research covers machine learning and natural language
+            processing, with a focus on making modern LLMs work well and responsibly for Portuguese speakers.</p>
+          <p>I'm the lead author of <b>Bode</b>, one of the first open instruction-tuned LLMs for Brazilian Portuguese.
+            It has grown into a family of models: small, reasoning and medical variants with more than
+            <b>117k downloads</b>. Today I focus on <b>medical language models</b>: benchmarks for clinical QA,
+            retrieval over drug leaflets, inference-time ensembles and vision-language models for chest X-rays.</p>
+          <p>Before LLMs I worked on misinformation. I built <b>FakeRecogna</b>, a Brazilian fake news corpus, for my
+            MSc, and earlier studied Systems Analysis and Development at Fatec Garça.</p>
+        </div>
+
+        <ul class="chips">
+          <li>Large Language Models</li><li>Portuguese NLP</li><li>Medical AI</li>
+          <li>Reasoning</li><li>Vision-Language Models</li><li>Efficient Transformers</li>
+        </ul>
+
+        <div class="links-row">
+          <a class="btn btn-primary" href="https://scholar.google.com.br/citations?user=51Du30IAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a>
+          <a class="btn" href="https://github.com/Gabriel-Lino-Garcia" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a class="btn" href="https://huggingface.co/recogna-nlp" target="_blank" rel="noopener"><span class="hf">🤗</span> Hugging Face</a>
+          <a class="btn" href="http://lattes.cnpq.br/1435933377049978" target="_blank" rel="noopener"><i class="ai ai-lattes"></i> Lattes</a>
+          <a class="btn js-email" href="#"><i class="fa-solid fa-envelope"></i> Email</a>
+        </div>
+      </div>
+
+      <aside class="hero-side reveal">
+        <div class="portrait">
+          <div class="portrait-ring"></div>
+          <img src="assets/img/profile.jpg" alt="Portrait of Gabriel Lino Garcia" width="256" height="256">
+        </div>
+        <div class="loc"><i class="fa-solid fa-location-dot"></i> Bauru, SP · Brazil</div>
+        <div class="stats">
+          <div class="stat"><span class="n" data-count="195">195</span><span class="l">citations</span></div>
+          <div class="stat"><span class="n" data-count="7">7</span><span class="l">h-index</span></div>
+          <div class="stat"><span class="n" data-count="117" data-suffix="k+">117k+</span><span class="l">model downloads</span></div>
+          <div class="stat"><span class="n" id="pub-count">30+</span><span class="l">publications</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============================ NEWS ============================ -->
+    <section class="section wrap" id="news">
+      <div class="section-head reveal">
+        <span class="kicker">01</span>
+        <h2>News</h2>
+      </div>
+      <ol class="news reveal" id="news-list"></ol>
+      <button class="link-btn" id="news-more" hidden>Show older news <i class="fa-solid fa-chevron-down"></i></button>
+    </section>
+
+    <!-- ============================ RESEARCH ============================ -->
+    <section class="section wrap" id="research">
+      <div class="section-head reveal">
+        <span class="kicker">02</span>
+        <h2>Research</h2>
+        <p>Four threads that keep coming back in my work.</p>
+      </div>
+      <div class="cards-2">
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-language"></i></div>
+          <h3>LLMs for Brazilian Portuguese</h3>
+          <p>Most open LLMs are trained mostly on English. I adapt them to Portuguese efficiently with instruction
+            tuning, small models, quantization and, more recently, reasoning in Portuguese. This produced the Bode family.</p>
+          <div class="refs"><span>Bode</span><span>GemBode &amp; PhiBode</span><span>Bode Family · JBCS</span><span>Bode Reasoning</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <h3>Medical language models</h3>
+          <p>Benchmarks and strong baselines for medical LLMs in Portuguese: clinical QA, the national medical exam, RAG
+            over drug leaflets, inference-time ensembles, faithfulness and calibration, and chest X-ray VLMs.</p>
+          <div class="refs"><span>CBMS 2025</span><span>CBMS 2026 ×3</span><span>Class of LLMs</span><span>Bulas QA</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Misinformation &amp; Portuguese resources</h3>
+          <p>Datasets and models for fake news detection, summarization, sentiment analysis and hate speech in Portuguese,
+            built so other researchers have something to work with.</p>
+          <div class="refs"><span>FakeRecogna</span><span>RecognaSumm</span><span>BERTimbau Hate Speech</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h3>Efficient &amp; interpretable transformers</h3>
+          <p>How transformers spend their capacity: KV-cache eviction under memory budgets, layer redundancy,
+            quantization, and explainability frameworks for LLM-driven decisions.</p>
+          <div class="refs"><span>KV Eviction</span><span>No Free Swap</span><span>Quantization</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ OPEN SOURCE ============================ -->
+    <section class="section wrap" id="open-source">
+      <div class="section-head reveal">
+        <span class="kicker">03</span>
+        <h2>Open Source</h2>
+        <p>Models and datasets released with the RECOGNA team on
+          <a href="https://huggingface.co/recogna-nlp" target="_blank" rel="noopener">Hugging Face</a>.</p>
+      </div>
+      <div class="cards-4" id="resources"></div>
+    </section>
+
+    <!-- ============================ PUBLICATIONS ============================ -->
+    <section class="section wrap" id="publications">
+      <div class="section-head reveal">
+        <span class="kicker">04</span>
+        <h2>Publications</h2>
+        <p>Citation counts from <a href="https://scholar.google.com.br/citations?user=51Du30IAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. <span class="me-key">Underlined</span> = me.</p>
+      </div>
+
+      <div class="pub-toolbar reveal">
+        <div class="seg" role="tablist">
+          <button class="on" data-view="selected">Selected</button>
+          <button data-view="all">All</button>
+        </div>
+        <div class="seg seg-type" id="type-filter" hidden>
+          <button class="on" data-type="all">Any type</button>
+          <button data-type="conference">Conference</button>
+          <button data-type="journal">Journal</button>
+          <button data-type="preprint">Preprint</button>
+        </div>
+        <label class="search" id="search-wrap" hidden>
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="pub-search" type="search" placeholder="Search title, author, venue…">
+        </label>
+      </div>
+
+      <div id="pubs"></div>
+      <p class="empty" id="pubs-empty" hidden>No publications match that search.</p>
+    </section>
+
+    <!-- ============================ EDUCATION ============================ -->
+    <section class="section wrap" id="education">
+      <div class="section-head reveal">
+        <span class="kicker">05</span>
+        <h2>Education</h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="t-when">Ongoing</span>
+          <div class="t-body">
+            <h3>PhD in Computer Science</h3>
+            <p class="t-where">São Paulo State University (UNESP) · RECOGNA Lab</p>
+            <p>Machine learning and natural language processing. Large language models for Portuguese and the medical domain.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="t-when">2023</span>
+          <div class="t-body">
+            <h3>MSc in Computer Science</h3>
+            <p class="t-where">São Paulo State University (UNESP) · RECOGNA Lab</p>
+            <p>Dissertation: <i>Detecção de Fake News Utilizando Aprendizado de Máquina</i> (fake news detection with machine learning).</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="t-when">Undergrad</span>
+          <div class="t-body">
+            <h3>Technologist in Systems Analysis and Development</h3>
+            <p class="t-where">Faculdade de Tecnologia de Garça (Fatec Garça)</p>
+            <p>Undergraduate research in the RACTSEW group, on e-learning, gamification and fraud analysis in public procurement.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="section wrap contact reveal" id="contact">
+      <h2>Let's talk.</h2>
+      <p>I'm open to collaborations on Portuguese LLMs, medical NLP and evaluation.</p>
+      <a class="btn btn-primary btn-lg js-email" href="#"><i class="fa-solid fa-envelope"></i> <span class="js-email-text">Send me an email</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Gabriel Lino Garcia</span>
+      <span class="footer-icons">
+        <a href="https://scholar.google.com.br/citations?user=51Du30IAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+        <a href="https://github.com/Gabriel-Lino-Garcia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="http://lattes.cnpq.br/1435933377049978" target="_blank" rel="noopener" aria-label="Lattes"><i class="ai ai-lattes"></i></a>
+        <a href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
