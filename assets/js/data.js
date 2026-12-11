@@ -37,10 +37,10 @@ window.NEWS = [
 //  OPEN-SOURCE MODELS & DATASETS (Hugging Face, as of Dec 2026)
 // ---------------------------------------------------------------------
 window.RESOURCES = [
-  { kind: "Model", name: "Bode 7B / 13B", url: "https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br",
+  { kind: "Model", name: "Bode 7B / 13B", url: "bode/",
     desc: "LLaMA-2-based LLMs instruction-tuned for Brazilian Portuguese. The first model of the Bode family.",
     desc_pt: "LLMs baseados no LLaMA-2 e ajustados por instruções para o português brasileiro. O primeiro modelo da família Bode.",
-    stat: "78k+ downloads", stat_pt: "78 mil+ downloads" },
+    stat: "78k+ downloads · project page", stat_pt: "78 mil+ downloads · página do projeto" },
   { kind: "Model", name: "Bode Reasoning 8B", url: "https://huggingface.co/recogna-nlp/bode-reasoning-8B",
     desc: "A Portuguese model that reasons step by step in Portuguese before it answers.",
     desc_pt: "Um modelo que raciocina passo a passo em português antes de responder.",
@@ -157,7 +157,7 @@ window.PUBS = [
     title: "Introducing Bode: A Fine-Tuned Large Language Model for Portuguese Prompt-Based Task",
     authors: ["G. L. Garcia", "P. H. Paiola", "L. H. Morelli", "G. Candido", "A. C. Júnior", "D. S. Jodas", "et al."],
     venue: "arXiv preprint arXiv:2401.02909",
-    links: { arXiv: "https://arxiv.org/abs/2401.02909", Model: "https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br" } },
+    links: { Project: "bode/", arXiv: "https://arxiv.org/abs/2401.02909", Model: "https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br" } },
   { year: 2024, abbr: "arXiv", type: "preprint", selected: true, cites: 22,
     title: "A Review on Scientific Knowledge Extraction using Large Language Models in Biomedical Sciences",
     authors: ["G. L. Garcia", "J. R. R. Manesco", "P. H. Paiola", "L. Miranda", "M. P. de Salvo", "J. P. Papa"],

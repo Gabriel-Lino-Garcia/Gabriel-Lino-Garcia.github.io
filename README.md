@@ -21,4 +21,16 @@ The EN / PT-BR switch remembers the visitor's choice; first-time visitors get Po
 Portuguese. You can also link straight to one language with `?lang=pt` or `?lang=en`.
 
 Styling is in [`assets/css/style.css`](assets/css/style.css).
+
+## Paper project pages
+
+[`bode/`](bode/) is the project page of *Introducing Bode* (arXiv:2401.02909), served at
+`https://gabriel-lino-garcia.github.io/bode/`. It reuses the site's stylesheet and adds its own:
+
+- [`bode/index.html`](bode/index.html): the page (English text)
+- [`bode/bode.js`](bode/bode.js): the Portuguese text (`PT`), the results behind the chart (`SCORES`), and the page's scripts
+- [`bode/bode.css`](bode/bode.css): page-specific styles
+
+To add a page for another paper, copy the `bode/` folder to a new folder, edit it, and add
+`Project: "folder-name/"` to that paper's `links` in `data.js`. A "Project page" button then appears on the paper.
 Push to `main` and GitHub Pages redeploys automatically.

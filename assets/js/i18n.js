@@ -15,7 +15,7 @@ window.I18N = {
       citesTitle: "Google Scholar citations",
       sortCites: "Most cited first",
       sortDate: "Newest first",
-      Model: "Model", Dataset: "Dataset", Code: "Code", arXiv: "arXiv", Scholar: "Scholar",
+      Project: "Project page", Model: "Model", Dataset: "Dataset", Code: "Code", arXiv: "arXiv", Scholar: "Scholar",
     },
     pt: {
       title: "Gabriel Lino Garcia · LLMs para o português brasileiro",
@@ -24,7 +24,7 @@ window.I18N = {
       citesTitle: "Citações no Google Scholar",
       sortCites: "Mais citados primeiro",
       sortDate: "Mais recentes primeiro",
-      Model: "Modelo", Dataset: "Dataset", Code: "Código", arXiv: "arXiv", Scholar: "Scholar",
+      Project: "Página do projeto", Model: "Modelo", Dataset: "Dataset", Code: "Código", arXiv: "arXiv", Scholar: "Scholar",
     },
   },
 
@@ -46,7 +46,7 @@ window.I18N = {
       '(AI-Based Support for Mental Health Communication), um projeto de pesquisa Brasil–Reino Unido. Minha pesquisa abrange ' +
       'aprendizado de máquina e processamento de linguagem natural, com foco em fazer LLMs modernos funcionarem bem, e de forma ' +
       'responsável, para quem fala português.',
-    "hero.bio2": 'Sou o criador e autor principal do <b>Bode</b>, um dos primeiros LLMs abertos ajustados por instruções para o ' +
+    "hero.bio2": 'Sou o criador e autor principal do <a href="bode/"><b>Bode</b></a>, um dos primeiros LLMs abertos ajustados por instruções para o ' +
       'português brasileiro. Ele virou uma família de modelos, com variantes pequenas, de raciocínio e médicas que somam mais de ' +
       '<b>117 mil downloads</b>. Hoje meu foco são <b>modelos de linguagem para a medicina</b>: benchmarks de QA clínico, ' +
       'recuperação de informação em bulas de medicamentos, ensembles em tempo de inferência e modelos de visão e linguagem para ' +

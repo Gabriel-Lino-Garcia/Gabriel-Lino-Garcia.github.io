@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducing Bode · A Fine-Tuned LLM for Portuguese</title>
+  <meta name="author" content="Gabriel Lino Garcia">
+  <meta name="description" content="Bode is a LLaMA 2 model fine-tuned with LoRA on 52k Portuguese instructions, released in 7B and 13B versions. Project page of the paper Introducing Bode: A Fine-Tuned Large Language Model for Portuguese Prompt-Based Task.">
+  <meta name="keywords" content="Bode, LLM, Portuguese, Brazilian Portuguese, LLaMA 2, LoRA, instruction tuning, Alpaca, Recogna, UNESP, Gabriel Lino Garcia">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Introducing Bode: A Fine-Tuned Large Language Model for Portuguese">
+  <meta property="og:description" content="LLaMA 2 fine-tuned on 52k Portuguese instructions. Open 7B and 13B models, with up to 93.2% accuracy on binary sentiment.">
+  <meta property="og:image" content="https://gabriel-lino-garcia.github.io/bode/og.jpg">
+  <meta property="og:url" content="https://gabriel-lino-garcia.github.io/bode/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#07090d">
+  <meta name="citation_title" content="Introducing Bode: A Fine-Tuned Large Language Model for Portuguese Prompt-Based Task">
+  <meta name="citation_author" content="Garcia, Gabriel Lino">
+  <meta name="citation_author" content="Paiola, Pedro Henrique">
+  <meta name="citation_author" content="Morelli, Luis Henrique">
+  <meta name="citation_author" content="Candido, Giovani">
+  <meta name="citation_author" content="Cândido Júnior, Arnaldo">
+  <meta name="citation_author" content="Jodas, Danilo Samuel">
+  <meta name="citation_author" content="Afonso, Luis C. S.">
+  <meta name="citation_author" content="Guilherme, Ivan Rizzo">
+  <meta name="citation_author" content="Penteado, Bruno Elias">
+  <meta name="citation_author" content="Papa, João Paulo">
+  <meta name="citation_publication_date" content="2024/01/05">
+  <meta name="citation_arxiv_id" content="2401.02909">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2401.02909">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="bode.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ============================ NAV ============================ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="../" class="brand" title="Gabriel Lino Garcia">
+        <span class="brand-mark"><img src="../assets/img/bode-logo.webp" alt="" width="160" height="160"></span>
+        <span class="brand-name brand-back"><i class="fa-solid fa-arrow-left"></i> Gabriel Lino Garcia</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#abstract" data-i18n="nav.abstract">Abstract</a>
+        <a href="#method" data-i18n="nav.method">Method</a>
+        <a href="#results" data-i18n="nav.results">Results</a>
+        <a href="#models" data-i18n="nav.models">Models</a>
+        <a href="#usage" data-i18n="nav.usage">Usage</a>
+        <a href="#cite" data-i18n="nav.cite">Cite</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en" title="English" aria-pressed="true">
+            <svg class="flag" viewBox="0 0 7410 3900" aria-hidden="true"><rect width="7410" height="3900" fill="#b22234"/><path d="M0 450h7410M0 1050h7410M0 1650h7410M0 2250h7410M0 2850h7410M0 3450h7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3c3b6e"/><g fill="#fff"><circle cx="350" cy="300" r="95"/><circle cx="850" cy="300" r="95"/><circle cx="1350" cy="300" r="95"/><circle cx="1850" cy="300" r="95"/><circle cx="2350" cy="300" r="95"/><circle cx="600" cy="700" r="95"/><circle cx="1100" cy="700" r="95"/><circle cx="1600" cy="700" r="95"/><circle cx="2100" cy="700" r="95"/><circle cx="350" cy="1100" r="95"/><circle cx="850" cy="1100" r="95"/><circle cx="1350" cy="1100" r="95"/><circle cx="1850" cy="1100" r="95"/><circle cx="2350" cy="1100" r="95"/><circle cx="600" cy="1500" r="95"/><circle cx="1100" cy="1500" r="95"/><circle cx="1600" cy="1500" r="95"/><circle cx="2100" cy="1500" r="95"/><circle cx="350" cy="1850" r="95"/><circle cx="850" cy="1850" r="95"/><circle cx="1350" cy="1850" r="95"/><circle cx="1850" cy="1850" r="95"/><circle cx="2350" cy="1850" r="95"/></g></svg>
+            <span>EN</span>
+          </button>
+          <button type="button" data-lang="pt" title="Português (Brasil)" aria-pressed="false">
+            <svg class="flag" viewBox="0 0 720 504" aria-hidden="true"><rect width="720" height="504" fill="#009c3b"/><path d="M360 44 676 252 360 460 44 252z" fill="#ffdf00"/><circle cx="360" cy="252" r="112" fill="#002776"/><path d="M252 225c70-28 160-22 216 30" stroke="#fff" stroke-width="18" fill="none"/></svg>
+            <span>PT</span>
+          </button>
+        </div>
+        <button class="nav-burger" id="nav-burger" aria-label="Open menu" data-i18n-aria-label="nav.menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================ HERO ============================ -->
+    <section class="wrap p-hero">
+      <div class="p-hero-main">
+        <p class="eyebrow"><i class="ai ai-arxiv"></i> <span data-i18n="hero.eyebrow">arXiv preprint · January 2024 · cs.CL</span></p>
+        <h1 class="p-title">Introducing <em>Bode</em></h1>
+        <p class="p-sub">A Fine-Tuned Large Language Model for Portuguese Prompt-Based Task</p>
+
+        <ul class="p-authors">
+          <li><a class="me" href="../">Gabriel Lino Garcia</a><sup>1</sup></li>
+          <li>Pedro Henrique Paiola<sup>1</sup></li>
+          <li>Luis Henrique Morelli<sup>1</sup></li>
+          <li>Giovani Candido<sup>1</sup></li>
+          <li>Arnaldo Cândido Júnior<sup>2</sup></li>
+          <li>Danilo Samuel Jodas<sup>1</sup></li>
+          <li>Luis C. S. Afonso<sup>1</sup></li>
+          <li>Ivan Rizzo Guilherme<sup>3</sup></li>
+          <li>Bruno Elias Penteado<sup>3</sup></li>
+          <li>João Paulo Papa<sup>1</sup></li>
+        </ul>
+        <p class="p-affil">
+          <span><sup>1</sup>School of Sciences, UNESP, Bauru</span>
+          <span><sup>2</sup>Institute of Natural Sciences and Technology, UNESP, Rio Claro</span>
+          <span><sup>3</sup>Institute of Biosciences, Humanities and Exact Sciences, UNESP, São José do Rio Preto</span>
+        </p>
+
+        <div class="links-row">
+          <a class="btn btn-primary" href="https://arxiv.org/pdf/2401.02909" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn.paper">Paper</span></a>
+          <a class="btn" href="https://arxiv.org/abs/2401.02909" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a class="btn" href="https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br" target="_blank" rel="noopener"><span class="hf" aria-hidden="true">🤗</span> <span data-i18n="btn.models">Models</span></a>
+          <a class="btn" href="https://colab.research.google.com/drive/1uqVCED2wNPXIa7On0OAnghJNr13PUB5o?usp=sharing" target="_blank" rel="noopener"><i class="fa-solid fa-laptop-code"></i> Colab</a>
+          <a class="btn" href="#cite"><i class="fa-solid fa-quote-right"></i> BibTeX</a>
+        </div>
+      </div>
+
+      <aside class="p-hero-side">
+        <div class="portrait p-logo">
+          <div class="portrait-ring"></div>
+          <img src="bode-logo.webp" alt="Bode logo: a goat head over green code" width="320" height="320">
+        </div>
+        <p class="loc"><span lang="pt">bode</span> <span class="def" data-i18n="hero.def">· Portuguese for billy goat</span></p>
+      </aside>
+    </section>
+
+    <!-- ============================ HIGHLIGHTS ============================ -->
+    <section class="wrap">
+      <div class="p-stats reveal">
+        <div class="stat"><span class="n">52k</span><span class="l" data-i18n="stat.instr">Portuguese instructions</span></div>
+        <div class="stat"><span class="n" data-i18n="stat.acc.n">93.2%</span><span class="l" data-i18n="stat.acc">top accuracy · binary sentiment</span></div>
+        <div class="stat"><span class="n">78k+</span><span class="l" data-i18n="stat.dl">downloads on Hugging Face</span></div>
+        <div class="stat"><span class="n">38</span><span class="l" data-i18n="stat.cites">citations · Google Scholar</span></div>
+      </div>
+    </section>
+
+    <!-- ============================ ABSTRACT ============================ -->
+    <section class="wrap section" id="abstract">
+      <div class="section-head reveal">
+        <span class="kicker">01</span>
+        <h2 data-i18n="abs.title">Abstract</h2>
+      </div>
+      <div class="tldr reveal">
+        <span class="tldr-k">TL;DR</span>
+        <p data-i18n="abs.tldr">Multilingual LLMs often answer Portuguese prompts poorly and sometimes switch to English mid-answer.
+          We fine-tuned <b>LLaMA 2</b> (7B and 13B) on <b>52k Portuguese instructions</b> with LoRA and released <b>Bode</b>,
+          an open model that is free for research and commercial use.</p>
+      </div>
+      <p class="abstract reveal" data-i18n="abs.text">Large Language Models (LLMs) are increasingly bringing advances to Natural Language Processing.
+        However, low-resource languages, those lacking extensive prominence in datasets for various NLP tasks, or where existing
+        datasets are not as substantial, such as Portuguese, already obtain several benefits from LLMs, but not to the same extent.
+        LLMs trained on multilingual datasets normally struggle to respond to prompts in Portuguese satisfactorily, presenting, for
+        example, code switching in their responses. This work proposes a fine-tuned LLaMA 2-based model for Portuguese prompts
+        named Bode in two versions: 7B and 13B. We evaluate the performance of this model in classification tasks using the
+        zero-shot approach with in-context learning, and compare it with other LLMs. Our main contribution is to bring an LLM with
+        satisfactory results in the Portuguese language, as well as to provide a model that is free for research or commercial
+        purposes.</p>
+    </section>
+
+    <!-- ============================ METHOD ============================ -->
+    <section class="wrap section" id="method">
+      <div class="section-head reveal">
+        <span class="kicker">02</span>
+        <h2 data-i18n="m.title">Method</h2>
+        <p data-i18n="m.sub">Instruction tuning on top of LLaMA 2, with low-rank adapters.</p>
+      </div>
+
+      <div class="pipe reveal" role="img" aria-label="Pipeline: the Cabrita dataset (Alpaca translated to Portuguese, 52k instructions) and LLaMA 2 (7B and 13B) go into LoRA fine-tuning, which produces Bode 7B and 13B." data-i18n-aria-label="m.pipe.aria">
+        <div class="pipe-in">
+          <div class="node">
+            <span class="node-k"><i class="fa-solid fa-database"></i> <span data-i18n="m.data.k">Data</span></span>
+            <b data-i18n="m.data.t">Cabrita dataset</b>
+            <span data-i18n="m.data.d">Alpaca translated to Portuguese · 52k instructions</span>
+          </div>
+          <div class="node">
+            <span class="node-k"><i class="fa-solid fa-cube"></i> <span data-i18n="m.base.k">Base model</span></span>
+            <b>LLaMA 2 · Meta</b>
+            <span data-i18n="m.base.d">7B and 13B parameters</span>
+          </div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="node node-mid">
+          <span class="node-k"><i class="fa-solid fa-sliders"></i> <span data-i18n="m.ft.k">Fine-tuning</span></span>
+          <b>LoRA</b>
+          <span class="mono">α = 32 · dropout = 0.05</span>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="node node-out">
+          <img src="bode-logo.webp" alt="" width="320" height="320">
+          <b>Bode 7B · 13B</b>
+          <span data-i18n="m.out.d">Portuguese instruction-following</span>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-language"></i></div>
+          <h3 data-i18n="m.c1.t">Why Portuguese?</h3>
+          <p data-i18n="m.c1.p">Portuguese has more than 260 million speakers, yet multilingual LLMs often answer it with grammar
+            errors or drift into English. At the time, few open Portuguese models existed, and none at 13B trained specifically on Portuguese data.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h3 data-i18n="m.c2.t">How it was trained</h3>
+          <p data-i18n="m.c2.p">LoRA fine-tuning of LLaMA 2 on the Portuguese Alpaca dataset from the Cabrita project. The
+            original run used the <b>Santos Dumont</b> supercomputer (LNCC).</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+          <h3 data-i18n="m.c3.t">How it was evaluated</h3>
+          <p data-i18n="m.c3.p">Zero-shot with in-context learning: the prompt describes the task and gives a few labeled
+            examples, with no task-specific training. The first word of the answer is taken as the predicted class.</p>
+        </article>
+      </div>
+
+      <details class="prompt reveal">
+        <summary><i class="fa-solid fa-terminal"></i> <span data-i18n="m.prompt">See the sentiment prompt used in the paper (in Portuguese)</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <pre class="code-block prompt-text" lang="pt">Você é um assistente de perguntas e respostas. Cada contexto passado será um tweet que está vinculado a um sentimento correspondente. No total, são 3 tipos de sentimentos: Positivo, Neutro e Negativo. O seu objetivo é dado um tweet, encontrar qual é o seu sentimento correspondente. Abaixo estão alguns exemplos:
+
+Tweet: :D que lindo dia ! Resposta: Positivo
+Tweet: eu tô tão cansado :( Resposta: Negativo
+Tweet: Microsoft lança pesquisa resultado de pesquisa com o Ibope sobre uso da #tecnologia no #trabalho no #Brasil @MicrosoftBr NielsenIBOPE Resposta: Neutro
+
+Considere que tweets com chamadas de notícias com sempre neutros, independente do seu conteúdo, a não ser que o autor emita sua opinião sobre o acontecimento relatado. Dado o contexto, responda em qual dos 3 tipos de sentimentos o tweet a seguir se enquadra.</pre>
+      </details>
+    </section>
+
+    <!-- ============================ RESULTS ============================ -->
+    <section class="wrap section" id="results">
+      <div class="section-head reveal">
+        <span class="kicker">03</span>
+        <h2 data-i18n="r.title">Results</h2>
+        <p data-i18n="r.sub">Bode against six open LLMs on four Portuguese classification tasks.</p>
+      </div>
+
+      <div class="findings">
+        <div class="finding reveal">
+          <span class="f-n" data-i18n="f1.n">93.2%</span>
+          <p data-i18n="f1.p"><b>Bode 13B</b> on binary sentiment, against 56.9% for its base model, LLaMA 2 13B.</p>
+        </div>
+        <div class="finding reveal">
+          <span class="f-n" data-i18n="f2.n">+12.3 pts</span>
+          <p data-i18n="f2.p"><b>Bode 7B</b> over LLaMA 2 7B on fake news detection (FakeRecogna accuracy: 69.4% vs 57.1%).</p>
+        </div>
+        <div class="finding reveal">
+          <span class="f-n" data-i18n="f3.n">69.1%</span>
+          <p data-i18n="f3.p"><b>Bode 7B</b> is the best 7B model on 4-class news categorization.</p>
+        </div>
+      </div>
+
+      <div class="chart-bar reveal">
+        <div class="seg" role="group" aria-label="Metric" data-i18n-aria-label="r.metric">
+          <button type="button" class="on" data-metric="acc" data-i18n="r.acc">Accuracy</button>
+          <button type="button" data-metric="f1">F1-score</button>
+        </div>
+        <div class="seg" role="group" aria-label="View" data-i18n-aria-label="r.view">
+          <button type="button" class="on" data-view="chart"><i class="fa-solid fa-chart-bar"></i> <span data-i18n="r.chart">Chart</span></button>
+          <button type="button" data-view="table"><i class="fa-solid fa-table"></i> <span data-i18n="r.table">Table</span></button>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw sw-ours"></i><span data-i18n="r.ours">Bode (ours)</span></span>
+          <span><i class="sw sw-base"></i><span data-i18n="r.base">Other LLMs</span></span>
+        </div>
+      </div>
+
+      <div class="panels reveal" id="chart"></div>
+      <div class="rtable-wrap reveal" id="rtable" hidden></div>
+      <div class="tip" id="tip" role="tooltip" hidden></div>
+
+      <p class="note reveal" data-i18n="r.note">Not a clean sweep: LLaMA 2 7B stays ahead of Bode 7B on sentiment, which the paper
+        attributes to possible catastrophic forgetting during fine-tuning. Test sets only, zero-shot with in-context learning.
+        Cabrita 7B was unavailable for the news and FakeRecogna runs. Values from Figures 2 and 3 of the paper.</p>
+    </section>
+
+    <!-- ============================ MODELS ============================ -->
+    <section class="wrap section" id="models">
+      <div class="section-head reveal">
+        <span class="kicker">04</span>
+        <h2 data-i18n="mo.title">Models</h2>
+        <p data-i18n="mo.sub">All weights are open on Hugging Face, under <a href="https://huggingface.co/recogna-nlp" target="_blank" rel="noopener">recogna-nlp</a>.</p>
+      </div>
+      <div class="models">
+        <a class="card model reveal" href="https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br" target="_blank" rel="noopener">
+          <span class="model-size">7B</span>
+          <span class="model-kind" data-i18n="mo.lora">LoRA adapter</span>
+          <code>bode-7b-alpaca-pt-br</code>
+          <p data-i18n="mo.lora.p">Lightweight adapter that loads on top of LLaMA 2.</p>
+          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+        </a>
+        <a class="card model reveal" href="https://huggingface.co/recogna-nlp/bode-13b-alpaca-pt-br" target="_blank" rel="noopener">
+          <span class="model-size">13B</span>
+          <span class="model-kind" data-i18n="mo.lora">LoRA adapter</span>
+          <code>bode-13b-alpaca-pt-br</code>
+          <p data-i18n="mo.lora.p">Lightweight adapter that loads on top of LLaMA 2.</p>
+          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+        </a>
+        <a class="card model reveal" href="https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br-no-peft" target="_blank" rel="noopener">
+          <span class="model-size">7B</span>
+          <span class="model-kind" data-i18n="mo.full">Merged weights</span>
+          <code>bode-7b-alpaca-pt-br-no-peft</code>
+          <p data-i18n="mo.full.p">The full model, ready to load without PEFT.</p>
+          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+        </a>
+        <a class="card model reveal" href="https://huggingface.co/recogna-nlp/bode-13b-alpaca-pt-br-no-peft" target="_blank" rel="noopener">
+          <span class="model-size">13B</span>
+          <span class="model-kind" data-i18n="mo.full">Merged weights</span>
+          <code>bode-13b-alpaca-pt-br-no-peft</code>
+          <p data-i18n="mo.full.p">The full model, ready to load without PEFT.</p>
+          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+        </a>
+        <a class="card model reveal" href="https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br-gguf" target="_blank" rel="noopener">
+          <span class="model-size">7B</span>
+          <span class="model-kind">GGUF</span>
+          <code>bode-7b-alpaca-pt-br-gguf</code>
+          <p data-i18n="mo.gguf.p">Quantized for llama.cpp and local inference.</p>
+          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+        </a>
+        <a class="card model reveal" href="https://huggingface.co/recogna-nlp/bode-13b-alpaca-pt-br-gguf" target="_blank" rel="noopener">
+          <span class="model-size">13B</span>
+          <span class="model-kind">GGUF</span>
+          <code>bode-13b-alpaca-pt-br-gguf</code>
+          <p data-i18n="mo.gguf.p">Quantized for llama.cpp and local inference.</p>
+          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+        </a>
+      </div>
+      <p class="note reveal" data-i18n="mo.note">The weights on Hugging Face are a replica trained at the Recogna Lab with the same data
+        and parameters as the original Santos Dumont run.</p>
+
+      <div class="family reveal">
+        <span class="family-k" data-i18n="mo.family">The Bode family grew from here</span>
+        <a href="https://huggingface.co/recogna-nlp/GemBode-2b-it" target="_blank" rel="noopener">GemBode &amp; PhiBode</a>
+        <a href="https://huggingface.co/recogna-nlp/doutor-bode-v2" target="_blank" rel="noopener">Doutor Bode</a>
+        <a href="https://huggingface.co/recogna-nlp/bode-reasoning-8B" target="_blank" rel="noopener">Bode Reasoning 8B</a>
+        <a href="../#publications" data-i18n="mo.papers">All papers <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- ============================ USAGE ============================ -->
+    <section class="wrap section" id="usage">
+      <div class="section-head reveal">
+        <span class="kicker">05</span>
+        <h2 data-i18n="u.title">Quick start</h2>
+        <p data-i18n="u.sub">Load Bode 7B with 🤗 Transformers and PEFT. You need access to LLaMA 2 on Hugging Face, and a GPU (Kaggle or Colab work).</p>
+      </div>
+      <div class="code reveal">
+        <div class="code-head">
+          <span><i class="fa-brands fa-python"></i> python</span>
+          <button type="button" class="copy" data-copy="code-usage"><i class="fa-regular fa-copy"></i> <span data-i18n="copy">Copy</span></button>
+        </div>
+<pre class="code-block" id="code-usage"><code class="lang-py"># pip install transformers peft accelerate bitsandbytes
+from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
+from peft import PeftModel, PeftConfig
+
+llm_model = "recogna-nlp/bode-7b-alpaca-pt-br"
+hf_auth = "HF_ACCESS_KEY"  # your Hugging Face token (LLaMA 2 access)
+
+config = PeftConfig.from_pretrained(llm_model)
+model = AutoModelForCausalLM.from_pretrained(
+    config.base_model_name_or_path, load_in_8bit=True, device_map="auto", token=hf_auth)
+tokenizer = AutoTokenizer.from_pretrained(config.base_model_name_or_path, token=hf_auth)
+model = PeftModel.from_pretrained(model, llm_model).eval()
+
+prompt = """Abaixo está uma instrução que descreve uma tarefa. Escreva uma resposta que complete adequadamente o pedido.
+
+### Instrução:
+Responda com detalhes: O que é um bode?
+
+### Resposta:"""
+
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+output = model.generate(**inputs, max_length=300, generation_config=GenerationConfig(
+    temperature=0.2, top_p=0.75, num_beams=2, do_sample=True))
+print(tokenizer.decode(output[0], skip_special_tokens=True).split("### Resposta:")[1].strip())</code></pre>
+      </div>
+    </section>
+
+    <!-- ============================ CITE ============================ -->
+    <section class="wrap section" id="cite">
+      <div class="section-head reveal">
+        <span class="kicker">06</span>
+        <h2 data-i18n="c.title">Citation</h2>
+        <p data-i18n="c.sub">If Bode helps your research, please cite:</p>
+      </div>
+      <div class="code reveal">
+        <div class="code-head">
+          <span><i class="fa-solid fa-quote-right"></i> BibTeX</span>
+          <button type="button" class="copy" data-copy="code-bib"><i class="fa-regular fa-copy"></i> <span data-i18n="copy">Copy</span></button>
+        </div>
+<pre class="code-block" id="code-bib"><code class="lang-bib">@misc{bode2024,
+  title={Introducing Bode: A Fine-Tuned Large Language Model for Portuguese Prompt-Based Task},
+  author={Gabriel Lino Garcia and Pedro Henrique Paiola and Luis Henrique Morelli and Giovani Candido and Arnaldo Cândido Júnior and Danilo Samuel Jodas and Luis C. S. Afonso and Ivan Rizzo Guilherme and Bruno Elias Penteado and João Paulo Papa},
+  year={2024},
+  eprint={2401.02909},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL}
+}</code></pre>
+      </div>
+      <p class="thanks reveal" data-i18n="c.thanks"><i class="fa-solid fa-heart"></i> We thank the National Laboratory for Scientific
+        Computing (LNCC/MCTI, Brazil) for the SDumont supercomputer resources (Fundunesp project 2019/00697-8).</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> <a href="../">Gabriel Lino Garcia</a> · Recogna Lab, UNESP</span>
+      <span class="footer-icons">
+        <a href="https://arxiv.org/abs/2401.02909" target="_blank" rel="noopener" aria-label="arXiv"><i class="ai ai-arxiv"></i></a>
+        <a href="https://huggingface.co/recogna-nlp" target="_blank" rel="noopener" aria-label="Hugging Face"><span class="hf">🤗</span></a>
+        <a href="https://github.com/Gabriel-Lino-Garcia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#top" aria-label="Back to top" data-i18n-aria-label="footer.top"><i class="fa-solid fa-arrow-up"></i></a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="bode.js"></script>
+</body>
+</html>

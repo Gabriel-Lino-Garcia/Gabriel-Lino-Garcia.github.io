@@ -1,6 +1,7 @@
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const ext = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const I18N = window.I18N;
 
@@ -53,10 +54,10 @@
   let resourcesShown = false;
   function renderResources() {
     $("#resources").innerHTML = window.RESOURCES.map((r) => `
-      <a class="card res reveal${resourcesShown ? " in" : ""}" href="${r.url}" target="_blank" rel="noopener">
+      <a class="card res reveal${resourcesShown ? " in" : ""}" href="${r.url}"${ext(r.url)}>
         <div class="res-top">
           <span class="res-kind ${r.kind.toLowerCase()}"><i class="fa-solid ${r.kind === "Model" ? "fa-cube" : "fa-database"}"></i>${t(r.kind)}</span>
-          <i class="fa-solid fa-arrow-up-right-from-square res-arrow"></i>
+          <i class="fa-solid ${/^https?:/.test(r.url) ? "fa-arrow-up-right-from-square" : "fa-arrow-right"} res-arrow"></i>
         </div>
         <h3>${esc(r.name)}</h3>
         <p>${esc(lang === "pt" && r.desc_pt ? r.desc_pt : r.desc)}</p>
@@ -73,7 +74,7 @@
 
   const pubHTML = (p) => {
     const links = Object.entries(p.links || {})
-      .map(([k, v]) => `<a class="pill" href="${v}" target="_blank" rel="noopener">${t(k)}</a>`).join("");
+      .map(([k, v]) => `<a class="pill${k === "Project" ? " pill-project" : ""}" href="${v}"${ext(v)}>${k === "Project" ? '<i class="fa-solid fa-globe"></i> ' : ""}${t(k)}</a>`).join("");
     const scholar = "https://scholar.google.com/scholar?q=" + encodeURIComponent('"' + p.title + '"');
     const venue = lang === "pt" && p.venue_pt ? p.venue_pt : p.venue;
     return `
