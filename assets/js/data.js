@@ -7,36 +7,75 @@
 window.ME = ["G. L. Garcia"];
 
 // ---------------------------------------------------------------------
-//  NEWS: newest first
+//  NEWS: newest first. `html` = English, `pt` = Portuguese
 // ---------------------------------------------------------------------
 window.NEWS = [
-  { date: "2026", tag: "SIBGRAPI", html: "<b>Text-Bridged Contrastive Pretraining</b> for chest radiographs, using privileged CT information, accepted at <b>SIBGRAPI 2026</b>." },
-  { date: "2026", tag: "CBMS", html: "Three papers at <b>IEEE CBMS 2026</b>: inference-time ensembles for medical QA, small Portuguese vision-language models for chest X-rays, and faithfulness and calibration of medical LLMs." },
-  { date: "2026", tag: "PROPOR", html: "<b>Think Portuguese with Bode Reasoning</b> and two more papers, on clinical RAG and the Brazilian medical exam, accepted at <b>PROPOR 2026</b>." },
-  { date: "2026", tag: "LREC", html: "<b>EduBench</b>, a Portuguese benchmark for open-ended discursive question answering, accepted at <b>LREC 2026</b>." },
-  { date: "2026", tag: "Release", html: "Released <a href=\"https://huggingface.co/recogna-nlp/bode-reasoning-8B\" target=\"_blank\" rel=\"noopener\">Bode Reasoning 8B</a>, a Portuguese reasoning model." },
-  { date: "2025", tag: "JBCS", html: "Three papers in the <b>Journal of the Brazilian Computer Society</b>, including <i>The Bode Family of Large Language Models</i>." },
-  { date: "2024", tag: "Release", html: "<b>Bode</b>, our open LLM for Brazilian Portuguese, is out. The Bode models have now passed <b>117k downloads</b> on Hugging Face." },
+  { date: "2026", tag: "SIBGRAPI",
+    html: "<b>Text-Bridged Contrastive Pretraining</b> for chest radiographs, using privileged CT information, accepted at <b>SIBGRAPI 2026</b>.",
+    pt: "<b>Text-Bridged Contrastive Pretraining</b>, para radiografias de tórax com informação privilegiada de TC, aceito no <b>SIBGRAPI 2026</b>." },
+  { date: "2026", tag: "CBMS",
+    html: "Three papers at <b>IEEE CBMS 2026</b>: inference-time ensembles for medical QA, small Portuguese vision-language models for chest X-rays, and faithfulness and calibration of medical LLMs.",
+    pt: "Três artigos no <b>IEEE CBMS 2026</b>: ensembles em tempo de inferência para QA médico, modelos pequenos de visão e linguagem em português para raios X de tórax, e fidelidade e calibração de LLMs médicos." },
+  { date: "2026", tag: "PROPOR",
+    html: "<b>Think Portuguese with Bode Reasoning</b> and two more papers, on clinical RAG and the Brazilian medical exam, accepted at <b>PROPOR 2026</b>.",
+    pt: "<b>Think Portuguese with Bode Reasoning</b> e mais dois artigos, sobre RAG clínico e a prova nacional de medicina, aceitos no <b>PROPOR 2026</b>." },
+  { date: "2026", tag: "LREC",
+    html: "<b>EduBench</b>, a Portuguese benchmark for open-ended discursive question answering, accepted at <b>LREC 2026</b>.",
+    pt: "<b>EduBench</b>, um benchmark em português para respostas discursivas abertas, aceito no <b>LREC 2026</b>." },
+  { date: "2026", tag: "Release", tag_pt: "Lançamento",
+    html: "Released <a href=\"https://huggingface.co/recogna-nlp/bode-reasoning-8B\" target=\"_blank\" rel=\"noopener\">Bode Reasoning 8B</a>, a Portuguese reasoning model.",
+    pt: "Lançamos o <a href=\"https://huggingface.co/recogna-nlp/bode-reasoning-8B\" target=\"_blank\" rel=\"noopener\">Bode Reasoning 8B</a>, um modelo que raciocina em português." },
+  { date: "2025", tag: "JBCS",
+    html: "Three papers in the <b>Journal of the Brazilian Computer Society</b>, including <i>The Bode Family of Large Language Models</i>.",
+    pt: "Três artigos publicados no <b>Journal of the Brazilian Computer Society</b>, entre eles <i>The Bode Family of Large Language Models</i>." },
+  { date: "2024", tag: "Release", tag_pt: "Lançamento",
+    html: "<b>Bode</b>, our open LLM for Brazilian Portuguese, is out. The Bode models have now passed <b>117k downloads</b> on Hugging Face.",
+    pt: "Lançamos o <b>Bode</b>, nosso LLM aberto para o português brasileiro. Os modelos Bode já passam de <b>117 mil downloads</b> no Hugging Face." },
 ];
 
 // ---------------------------------------------------------------------
 //  OPEN-SOURCE MODELS & DATASETS (Hugging Face, as of Dec 2026)
 // ---------------------------------------------------------------------
 window.RESOURCES = [
-  { kind: "Model", name: "Bode 7B / 13B", desc: "LLaMA-2-based LLMs instruction-tuned for Brazilian Portuguese. The first model of the Bode family.", stat: "78k+ downloads", url: "https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br" },
-  { kind: "Model", name: "Bode Reasoning 8B", desc: "A Portuguese model that reasons step by step in Portuguese before it answers.", stat: "New · 2026", url: "https://huggingface.co/recogna-nlp/bode-reasoning-8B" },
-  { kind: "Model", name: "GemBode & PhiBode", desc: "Small language models (2B–3.8B) adapted to Brazilian Portuguese for low-resource deployment.", stat: "17k+ downloads", url: "https://huggingface.co/recogna-nlp/GemBode-2b-it" },
-  { kind: "Model", name: "Doutor Bode", desc: "Bode models adapted to medicine in Portuguese with clinical instruction data.", stat: "1.3k+ downloads", url: "https://huggingface.co/recogna-nlp/doutor-bode-v2" },
-  { kind: "Dataset", name: "FakeRecogna", desc: "A corpus of real and fake Brazilian news for misinformation detection.", stat: "Dataset + code", url: "https://huggingface.co/datasets/recogna-nlp/FakeRecogna", code: "https://github.com/Gabriel-Lino-Garcia/FakeRecogna" },
-  { kind: "Dataset", name: "RecognaSumm", desc: "A large Brazilian Portuguese news summarization dataset.", stat: "Dataset", url: "https://huggingface.co/datasets/recogna-nlp/recognasumm" },
-  { kind: "Dataset", name: "EduBench", desc: "A benchmark for open-ended discursive question answering in Portuguese.", stat: "LREC 2026", url: "https://huggingface.co/datasets/recogna-nlp/EduBench" },
-  { kind: "Dataset", name: "Bulas QA", desc: "Clinical question answering over Brazilian drug leaflets, for evaluating RAG.", stat: "PROPOR 2026", url: "https://huggingface.co/datasets/recogna-nlp/bulas_qa" },
+  { kind: "Model", name: "Bode 7B / 13B", url: "https://huggingface.co/recogna-nlp/bode-7b-alpaca-pt-br",
+    desc: "LLaMA-2-based LLMs instruction-tuned for Brazilian Portuguese. The first model of the Bode family.",
+    desc_pt: "LLMs baseados no LLaMA-2 e ajustados por instruções para o português brasileiro. O primeiro modelo da família Bode.",
+    stat: "78k+ downloads", stat_pt: "78 mil+ downloads" },
+  { kind: "Model", name: "Bode Reasoning 8B", url: "https://huggingface.co/recogna-nlp/bode-reasoning-8B",
+    desc: "A Portuguese model that reasons step by step in Portuguese before it answers.",
+    desc_pt: "Um modelo que raciocina passo a passo em português antes de responder.",
+    stat: "New · 2026", stat_pt: "Novo · 2026" },
+  { kind: "Model", name: "GemBode & PhiBode", url: "https://huggingface.co/recogna-nlp/GemBode-2b-it",
+    desc: "Small language models (2B–3.8B) adapted to Brazilian Portuguese for low-resource deployment.",
+    desc_pt: "Modelos de linguagem pequenos (2B–3,8B) adaptados ao português brasileiro para uso com poucos recursos.",
+    stat: "17k+ downloads", stat_pt: "17 mil+ downloads" },
+  { kind: "Model", name: "Doutor Bode", url: "https://huggingface.co/recogna-nlp/doutor-bode-v2",
+    desc: "Bode models adapted to medicine in Portuguese with clinical instruction data.",
+    desc_pt: "Modelos Bode adaptados à medicina em português com dados de instrução clínica.",
+    stat: "1.3k+ downloads", stat_pt: "1,3 mil+ downloads" },
+  { kind: "Dataset", name: "FakeRecogna", url: "https://huggingface.co/datasets/recogna-nlp/FakeRecogna",
+    desc: "A corpus of real and fake Brazilian news for misinformation detection.",
+    desc_pt: "Corpus de notícias brasileiras verdadeiras e falsas para detecção de desinformação.",
+    stat: "Dataset + code", stat_pt: "Dataset + código" },
+  { kind: "Dataset", name: "RecognaSumm", url: "https://huggingface.co/datasets/recogna-nlp/recognasumm",
+    desc: "A large Brazilian Portuguese news summarization dataset.",
+    desc_pt: "Um grande dataset de sumarização de notícias em português brasileiro.",
+    stat: "Dataset", stat_pt: "Dataset" },
+  { kind: "Dataset", name: "EduBench", url: "https://huggingface.co/datasets/recogna-nlp/EduBench",
+    desc: "A benchmark for open-ended discursive question answering in Portuguese.",
+    desc_pt: "Benchmark de respostas discursivas abertas em português.",
+    stat: "LREC 2026", stat_pt: "LREC 2026" },
+  { kind: "Dataset", name: "Bulas QA", url: "https://huggingface.co/datasets/recogna-nlp/bulas_qa",
+    desc: "Clinical question answering over Brazilian drug leaflets, for evaluating RAG.",
+    desc_pt: "QA clínico sobre bulas de medicamentos brasileiras, para avaliar RAG.",
+    stat: "PROPOR 2026", stat_pt: "PROPOR 2026" },
 ];
 
 // ---------------------------------------------------------------------
 //  PUBLICATIONS
 //  type: conference | journal | preprint | chapter | thesis
-//  selected: true -> shown under "Selected"
+//  selected: true -> shown under "Selected" (sorted by citations)
+//  "All" is sorted by year, newest first; same-year papers keep this order
 //  cites: Google Scholar citations (Dec 2026)
 // ---------------------------------------------------------------------
 const PROPOR16 = "Proceedings of the 16th International Conference on Computational Processing of Portuguese (PROPOR)";
@@ -89,7 +128,7 @@ window.PUBS = [
   { year: 2026, abbr: "Chapter", type: "chapter",
     title: "Capítulo 5: Sumarização Automática",
     authors: ["J. W. da Cruz Souza", "P. C. F. Cardoso", "C. A. Paixão", "P. H. Paiola", "G. L. Garcia", "et al."],
-    venue: "Book chapter" },
+    venue: "Book chapter", venue_pt: "Capítulo de livro" },
 
   // ---------- 2025 ----------
   { year: 2025, abbr: "CBMS", type: "conference", selected: true, cites: 8,
@@ -164,7 +203,8 @@ window.PUBS = [
   { year: 2023, abbr: "MSc", type: "thesis", cites: 1,
     title: "Detecção de Fake News Utilizando Aprendizado de Máquina",
     authors: ["G. L. Garcia"],
-    venue: "Master's dissertation, São Paulo State University (UNESP)" },
+    venue: "Master's dissertation, São Paulo State University (UNESP)",
+    venue_pt: "Dissertação de mestrado, Universidade Estadual Paulista (UNESP)" },
 
   // ---------- 2022 ----------
   { year: 2022, abbr: "PROPOR", type: "conference", selected: true, cites: 28,
